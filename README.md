@@ -1,33 +1,57 @@
-# ai-meme-generator-
-full-stack AI-powered Meme Generator built with Next.js 14, Prisma, Supabase, and NextAuth (email login). Users can create, edit, and share memes online. Captions are suggested by AI, and memes are saved in a public gallery.  🚀 Features  ✨ Generate meme captions using AI  🖼️ Interactive meme editor (resize, drag, add text)  
-# 🎭 AI Meme Generator
+# AI Meme Generator
 
-A full-stack **AI-powered Meme Generator** built with **Next.js 14, Prisma, Supabase, and NextAuth (email login)**.  
-Users can create, edit, and share memes online. Captions are suggested by AI, and memes are saved in a public gallery.  
+Simple full-stack meme generator with a React frontend and Express backend.
 
----
+## Architecture
 
-## 🚀 Features
-- ✨ Generate meme captions using AI  
-- 🖼️ Interactive meme editor (resize, drag, add text)  
-- 📤 Save memes to database & explore gallery  
-- 📧 Secure email-based login with NextAuth  
-- 🌐 Fully deployed on **Vercel + Supabase**  
+User Input (topic + tone) -> AI Caption Generator -> Template Selector -> Meme Renderer -> Generated Meme URL
 
----
+## Tech Stack
 
-## 🛠️ Tech Stack
-- **Frontend**: Next.js 14 + TailwindCSS  
-- **Backend**: Next.js API Routes  
-- **Database**: Supabase (PostgreSQL + Prisma ORM)  
-- **Auth**: NextAuth (Email Provider only)  
-- **Hosting**: Vercel  
+- Backend: Node.js, Express, OpenAI API, Canvas
+- Frontend: React, Axios, Vite
 
----
+## Project Structure
 
-## ⚡ Getting Started (Local Setup)
+```
+ai-meme-generator/
+├── backend/
+│   ├── server.js
+│   ├── routes/generateMeme.js
+│   ├── services/aiService.js
+│   ├── services/memeService.js
+│   ├── templates/
+│   ├── output/
+│   └── utils/textFormatter.js
+├── frontend/
+│   └── src/
+│       ├── App.jsx
+│       ├── api.js
+│       └── components/MemeForm.jsx
+└── package.json
+```
 
-Clone the repo:
+## Setup
+
 ```bash
-git clone https://github.com/<your-username>/ai-meme-generator.git
-cd ai-meme-generator
+npm install
+npm --workspace backend install
+npm --workspace frontend install
+```
+
+Run backend:
+
+```bash
+npm run start:backend
+```
+
+Run frontend:
+
+```bash
+npm run start:frontend
+```
+
+Optional env vars:
+
+- `OPENAI_API_KEY` for real AI captions (fallback captions are used if missing)
+- `VITE_API_URL` for frontend API base URL
